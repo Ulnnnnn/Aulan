@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cari Barang</title>
+</head>
+<body>
+
+<h2>Cari Barang</h2>
+
+<form method="POST">
+
+    <input type="text" name="query" placeholder="Cari barang..." required>
+
+    <button type="submit">Cari</button>
+
+</form>
+
+<hr>
+
+{% for b in result %}
+
+<p>
+{{ b.id }} -
+{{ b.nama }} -
+{{ b.kategori }} -
+Rp {{ b.harga }} -
+Stok: {{ b.stok }}
+</p>
+
+{% endfor %}
+
+<br>
+
+<a href="/">Kembali</a>
+
+</body>
+</html>

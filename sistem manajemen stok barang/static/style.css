@@ -1,0 +1,58 @@
+body {
+}
+
+h1 {
+    color: #f05a13;
+    margin-bottom: 30px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 15px;
+    background: #ececec;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: #f05a13;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.message {
+    color: red;
+    margin-bottom: 15px;
+}
+
+.hash-box {
+    margin-top: 20px;
+    background: #f3f3f3;
+    padding: 15px;
+    border-radius: 15px;
+    word-wrap: break-word;
+}
+
+.status-box {
+    background: #f3f3f3;
+    padding: 15px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+a {
+    text-decoration: none;
+    color: #f05a13;
+}

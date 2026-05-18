@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Barang</title>
+</head>
+<body>
+
+<h2>Dashboard Barang</h2>
+
+<p>Login sebagai: {{ username }}</p>
+
+<a href="/add">Tambah Barang</a> |
+<a href="/search">Cari Barang</a> |
+<a href="/logout">Logout</a>
+
+<hr>
+
+<h3>Total Stok: {{ total_stok }}</h3>
+<h3>Total Nilai: Rp {{ total_nilai }}</h3>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>ID</th>
+    <th>Nama</th>
+    <th>Kategori</th>
+    <th>Harga</th>
+    <th>Stok</th>
+    <th>Jual</th>
+    <th>Restock</th>
+</tr>
+
+{% for b in barang %}
+<tr>
+
+    <td>{{ b.id }}</td>
+    <td>{{ b.nama }}</td>
+    <td>{{ b.kategori }}</td>
+    <td>{{ b.harga }}</td>
+    <td>{{ b.stok }}</td>
+
+    <td>
+        <form action="/sell/{{ b.id }}" method="POST">
+
+            <input type="number" name="qty" required>
+
+            <button type="submit">Jual</button>
+
+        </form>
+    </td>
+
+    <td>
+        <form action="/restock/{{ b.id }}" method="POST">
+
+            <input type="number" name="qty" required>
+
+            <button type="submit">Tambah</button>
+
+        </form>
+    </td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for category, message in messages %}
+<p>{{ message }}</p>
+{% endfor %}
+{% endwith %}
+
+</body>
+</html>
